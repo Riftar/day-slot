@@ -1,0 +1,26 @@
+{
+  "resources": {
+    "Bench": [
+      [
+        "09:00",
+        "10:00"
+      ]
+    ]
+  },
+  "tasks": [
+    {
+      "id": "assembly",
+      "duration": 45,
+      "resources": [
+        "Bench"
+      ]
+    },
+    {
+      "id": "testing",
+      "duration": 45,
+      "resources": [
+        "Bench"
+      ]
+    }
+  ]
+}
