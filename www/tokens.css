@@ -1,0 +1,26 @@
+/* Hallmark · shape: app screen · theme: custom · idea: warm scheduling ledger · screen: constraints editor and timetable · v2.0.0 */
+/* Schedule bars and room for task labels drive the layout. All chart data comes from the solver. */
+:root {
+  color-scheme: light;
+  --paper: #f6f5ef;
+  --surface: #fffefa;
+  --soft: #f4f4ed;
+  --ink: #1d2b25;
+  --muted: #526057;
+  --line: #e0e2d8;
+  --edge: #c9cec1;
+  --strong-edge: #77877c;
+  --accent: #155842;
+  --accent-hover: #104532;
+  --accent-ink: #fffefa;
+  --wash: #e5eee5;
+  --range: #d9e9d9;
+  --range-edge: #327955;
+  --warning: #754522;
+  --warning-bg: #fbf1e2;
+  --danger: #983d32;
+  --scrim: #1d2b255f;
+  --font: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: ui-monospace, Menlo, monospace;
+  --radius: 13px;
+}

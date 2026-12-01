@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="Build a one-day timetable around tasks and shared resources.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5ef">
+  <title>Day Slot</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand">Day Slot</span></div>
+  </header>
+  <main class="container">
+    <section class="intro" aria-labelledby="title">
+      <div><h1 id="title">Plan your day</h1><p>Fit tasks around people, equipment, and what needs to happen first.</p></div>
+      <div class="actions"><button type="button" id="new-draft">New draft</button><button type="button" id="load-example">Load example</button><button type="button" class="primary" id="build">Build schedule</button></div>
+    </section>
+    <div class="workspace">
+      <section class="panel setup" aria-labelledby="setup-title">
+        <header class="panel-head"><div><h2 id="setup-title">Schedule setup</h2><p>Set the constraints for your day.</p></div></header>
+        <div class="setup-tools">
+          <div class="toggle" aria-label="Choose what to edit">
+            <button type="button" data-view="tasks" aria-pressed="true">Tasks <span id="task-count">0</span></button>
+            <button type="button" data-view="resources" aria-pressed="false">Resources <span id="resource-count">0</span></button>
+          </div>
+          <button type="button" id="add" class="quiet">+ Add task</button>
+        </div>
+        <ul class="setup-list" id="setup-list"></ul>
+        <div class="setup-footer">
+          <label for="step">Start-time interval</label>
+          <span class="step-field"><input id="step" type="number" min="1" max="60" step="1" value="15" required> min</span>
+        </div>
+        <p id="setup-status" class="visually-hidden" role="status"></p>
+      </section>
+      <section class="panel result" aria-labelledby="result-title">
+        <header class="panel-head result-head">
+          <div><h2 id="result-title">Timetable</h2><p id="summary">Build a schedule to see it here.</p></div>
+          <button type="button" id="download" disabled>Export JSON</button>
+        </header>
+        <div id="schedule-status" class="notice" role="status" aria-live="polite"></div>
+        <div id="schedule" hidden>
+          <div class="timeline-scroll">
+            <div class="timeline">
+              <div class="timeline-head"><span>Task</span><div id="ticks" class="ticks" aria-hidden="true"></div></div>
+              <div id="timeline-rows" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="table-scroll" role="region" aria-label="Schedule table" tabindex="0">
+            <table>
+              <caption class="visually-hidden">Schedule by task and time</caption>
+              <thead><tr><th scope="col">Task</th><th scope="col">Start</th><th scope="col">End</th><th scope="col">Resources</th></tr></thead>
+              <tbody id="schedule-rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+    <noscript><p class="notice">Enable JavaScript to use the browser editor, or run the Day Slot CLI.</p></noscript>
+  </main>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="edit-form">
+      <header class="editor-head"><h2 id="editor-title">Edit</h2><button id="close-editor" type="button" aria-label="Close editor">Close</button></header>
+      <div id="editor-fields"></div>
+      <p id="editor-error" class="editor-error" role="alert" hidden></p>
+      <footer class="editor-actions"><button id="remove" type="button" class="danger">Delete</button><button id="cancel" type="button">Cancel</button><button class="primary" type="submit">Save</button></footer>
+    </form>
+  </dialog>
+</body>
+</html>

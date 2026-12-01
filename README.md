@@ -2,6 +2,22 @@
 
 Find a one-day timetable for tasks that share people, rooms, or equipment. Day Slot searches for a feasible arrangement around resource availability, task windows, and prerequisites.
 
+## Browser UI
+
+Requires Python 3.9 or newer. From this directory, start the loopback server.
+
+```sh
+python3 web.py
+```
+
+Open [Day Slot](http://127.0.0.1:8041). The example builds on startup. Select **New draft** to start with an empty schedule.
+Edit the task and resource lists, choose the start-time interval, then
+select **Build schedule**. A feasible result includes a timetable, exact
+start and end times, and a JSON export. Draft edits are kept in the page
+until you reload it. Press Ctrl+C in the terminal to stop the server.
+
+Use `python3 web.py --port 8051` to pick a different port.
+
 ## Quick start
 
 Requires Python 3.9 or newer.
